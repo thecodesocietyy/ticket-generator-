@@ -130,7 +130,7 @@ export default function App() {
                 <div className="ticket-vertical">WINTER OF CODE SOCIETY</div>
                 <img className="ticket-crest-image" src="/tcs-embossed-logo.webp" alt="The Code Society embossed CS monogram" />
                 <p className="ticket-kicker">OFFICIAL COHORT PASS</p>
-                <h3>WINTER<br /><em>OF CODE.</em></h3>
+                <h3 className="ticket-title">WoCS</h3>
                 <div className="ticket-rule"><span>✳</span></div>
                 <div className="ticket-details">
                   <div><small>ISSUED TO</small><strong>{ticketName}</strong></div>
