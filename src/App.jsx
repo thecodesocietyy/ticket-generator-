@@ -3,15 +3,19 @@ import { toPng } from 'html-to-image';
 import { ArrowDownToLine, RotateCcw, Scissors, Ticket } from 'lucide-react';
 
 const roles = ['Contributor', 'Project Admin', 'Mentor', 'Campus Advocate', 'Core Team'];
-const confettiPieces = Array.from({ length: 54 }, (_, index) => ({
-  left: (index * 37 + 11) % 100,
-  delay: (index % 12) * 0.055,
-  duration: 2.1 + (index % 9) * 0.22,
-  drift: ((index * 19) % 150) - 75,
-  rotate: (index * 47) % 360,
-  size: 5 + (index % 5) * 2,
-  shape: index % 3,
-}));
+const confettiPieces = Array.from({ length: 48 }, (_, index) => {
+  const angle = (index / 48) * Math.PI * 2;
+  const distance = 130 + (index % 6) * 24;
+  return {
+    x: Math.cos(angle) * distance,
+    y: Math.sin(angle) * distance - 45,
+    delay: (index % 8) * 0.035,
+    duration: 3.6 + (index % 5) * 0.25,
+    rotate: (index * 53) % 540,
+    size: 6 + (index % 4) * 2,
+    shape: index % 3,
+  };
+});
 
 export default function App() {
   const [name, setName] = useState('');
@@ -76,6 +80,8 @@ export default function App() {
     }
   };
 
+  const ticketName = issued ? name.trim() : 'YOUR NAME HERE';
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -122,16 +128,30 @@ export default function App() {
                 <h3>WINTER OF<br /><em>CODE SOCIETY</em></h3>
                 <div className="ticket-divider"><span>✳</span></div>
                 <div className="ticket-details">
-                  <div><small>NAME</small><strong>{issued ? name.trim() : 'YOUR NAME HERE'}</strong></div>
+                  <div><small>NAME</small><strong>{ticketName}</strong></div>
                   <div><small>ROLE</small><strong>{role.toUpperCase()}</strong></div>
                 </div>
                 <div className="ticket-bottomline"><span>COHORT 01 · 2026–27</span><span>ADMIT ONE</span></div>
               </div>
               <div className="ticket-notch left" /><div className="ticket-notch right" />
             </article>
-            <div className="tear-half tear-top" aria-hidden="true"><div className="tear-stub">✳ <span>KEEP THIS SIDE</span></div></div>
-            <div className="tear-half tear-bottom" aria-hidden="true"><div className="tear-stub">WINTER / 01 <span>THE CODE SOCIETY</span></div></div>
-            {confetti && <div className="confetti-layer" aria-hidden="true">{confettiPieces.map((piece, index) => <i key={index} className={`confetti-piece shape-${piece.shape}`} style={{ left: `${piece.left}%`, '--delay': `${piece.delay}s`, '--duration': `${piece.duration}s`, '--drift': `${piece.drift}px`, '--rotate': `${piece.rotate}deg`, '--size': `${piece.size}px` }} />)}</div>}
+
+            <div className="tear-half tear-top" aria-hidden="true">
+              <div className="ticket-topline"><span>THE CODE SOCIETY</span><span>WINTER / 01</span></div>
+              <div className="ticket-mark">✳</div>
+              <p className="ticket-kicker">OFFICIAL PARTICIPANT PASS</p>
+              <h3>WINTER OF<br /><em>CODE SOCIETY</em></h3>
+            </div>
+            <div className="tear-half tear-bottom" aria-hidden="true">
+              <div className="ticket-divider"><span>✳</span></div>
+              <div className="ticket-details">
+                <div><small>NAME</small><strong>{ticketName}</strong></div>
+                <div><small>ROLE</small><strong>{role.toUpperCase()}</strong></div>
+              </div>
+              <div className="ticket-bottomline"><span>COHORT 01 · 2026–27</span><span>ADMIT ONE</span></div>
+            </div>
+
+            {confetti && <div className="confetti-layer" aria-hidden="true">{confettiPieces.map((piece, index) => <i key={index} className={`confetti-piece shape-${piece.shape}`} style={{ '--x': `${piece.x}px`, '--y': `${piece.y}px`, '--delay': `${piece.delay}s`, '--duration': `${piece.duration}s`, '--rotate': `${piece.rotate}deg`, '--size': `${piece.size}px` }} />)}</div>}
           </div>
 
           <div className="actions">
