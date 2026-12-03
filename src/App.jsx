@@ -1,33 +1,57 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 import { ArrowDownToLine, RotateCcw, Scissors, Ticket } from 'lucide-react';
 
 const roles = ['Contributor', 'Project Admin', 'Mentor', 'Campus Advocate', 'Core Team'];
+const confettiPieces = Array.from({ length: 54 }, (_, index) => ({
+  left: (index * 37 + 11) % 100,
+  delay: (index % 12) * 0.055,
+  duration: 2.1 + (index % 9) * 0.22,
+  drift: ((index * 19) % 150) - 75,
+  rotate: (index * 47) % 360,
+  size: 5 + (index % 5) * 2,
+  shape: index % 3,
+}));
 
 export default function App() {
   const [name, setName] = useState('');
   const [role, setRole] = useState('Contributor');
   const [issued, setIssued] = useState(false);
   const [torn, setTorn] = useState(false);
+  const [confetti, setConfetti] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const ticketRef = useRef(null);
+  const confettiTimer = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(confettiTimer.current), []);
 
   const issueTicket = (event) => {
     event.preventDefault();
     if (!name.trim()) return;
     setIssued(true);
     setTorn(false);
+    setConfetti(false);
     setNotice('Your Winter of Code Society ticket is ready.');
   };
 
   const tearTicket = () => {
+    if (!issued || torn) return;
     setTorn(true);
+    setConfetti(true);
+    window.clearTimeout(confettiTimer.current);
+    confettiTimer.current = window.setTimeout(() => setConfetti(false), 5000);
     setNotice('Ticket torn. Welcome to the Society.');
   };
 
-  const resetTicket = () => {
+  const restoreTicket = () => {
     setTorn(false);
+    setConfetti(false);
+    window.clearTimeout(confettiTimer.current);
+  };
+
+  const resetTicket = () => {
+    restoreTicket();
     setIssued(false);
     setName('');
     setRole('Contributor');
@@ -35,7 +59,7 @@ export default function App() {
   };
 
   const downloadTicket = async () => {
-    if (!ticketRef.current || busy) return;
+    if (!ticketRef.current || busy || torn) return;
     setBusy(true);
     try {
       const image = await toPng(ticketRef.current, { pixelRatio: 3, cacheBust: true });
@@ -107,14 +131,15 @@ export default function App() {
             </article>
             <div className="tear-half tear-top" aria-hidden="true"><div className="tear-stub">✳ <span>KEEP THIS SIDE</span></div></div>
             <div className="tear-half tear-bottom" aria-hidden="true"><div className="tear-stub">WINTER / 01 <span>THE CODE SOCIETY</span></div></div>
+            {confetti && <div className="confetti-layer" aria-hidden="true">{confettiPieces.map((piece, index) => <i key={index} className={`confetti-piece shape-${piece.shape}`} style={{ left: `${piece.left}%`, '--delay': `${piece.delay}s`, '--duration': `${piece.duration}s`, '--drift': `${piece.drift}px`, '--rotate': `${piece.rotate}deg`, '--size': `${piece.size}px` }} />)}</div>}
           </div>
 
           <div className="actions">
-            {!torn ? <button className="tear-button" onClick={tearTicket} disabled={!issued}><Scissors size={16} /> TEAR YOUR TICKET</button> : <button className="tear-button" onClick={() => setTorn(false)}><RotateCcw size={16} /> PUT IT BACK</button>}
-            <button className="download-button" onClick={downloadTicket} disabled={!issued || busy}><ArrowDownToLine size={16} /> {busy ? 'SAVING…' : 'SAVE PNG'}</button>
-            <button className="reset-button" onClick={resetTicket} aria-label="Create another ticket"><RotateCcw size={16}/></button>
+            {!torn ? <button className="tear-button" type="button" onClick={tearTicket} disabled={!issued}><Scissors size={16} /> TEAR YOUR TICKET</button> : <button className="tear-button" type="button" onClick={restoreTicket}><RotateCcw size={16} /> PUT IT BACK</button>}
+            <button className="download-button" type="button" onClick={downloadTicket} disabled={!issued || busy || torn}><ArrowDownToLine size={16} /> {torn ? 'RESTORE TO SAVE' : busy ? 'SAVING…' : 'SAVE PNG'}</button>
+            <button className="reset-button" type="button" onClick={resetTicket} aria-label="Create another ticket"><RotateCcw size={16}/></button>
           </div>
-          <p className="interaction-hint">Generate your pass, then tear along the perforated edge.</p>
+          <p className="interaction-hint">{torn ? 'Your ticket has been torn. The controls remain available below.' : 'Generate your pass, then tear along the perforated edge.'}</p>
           {notice && <p className="notice" role="status">{notice}</p>}
         </section>
       </section>
