@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
-import { ArrowDownToLine, RotateCcw, Ticket } from 'lucide-react';
+import { ArrowDownToLine, RotateCcw, Share2, Ticket } from 'lucide-react';
 
-const roles = ['Contributor', 'Project Admin', 'Mentor', 'Campus Advocate', 'Core Team'];
+const roles = ['Contributor', 'Project Admin', 'Mentor', 'Campus Advocate'];
 export default function App() {
   const [name, setName] = useState('');
   const [role, setRole] = useState('Contributor');
@@ -45,6 +45,45 @@ export default function App() {
     }
   };
 
+  const shareTicket = async () => {
+    if (!ticketRef.current || !issued || busy) return;
+    setBusy(true);
+    try {
+      const dataUrl = await toPng(ticketRef.current, { pixelRatio: 3, cacheBust: true });
+      const response = await fetch(dataUrl);
+      const blob = await response.blob();
+      const file = new File([blob], 'winter-of-code-society-pass.png', { type: 'image/png' });
+
+      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+        await navigator.share({
+          title: 'My Winter of Code Society Pass',
+          text: 'I’m part of Winter of Code Society — Cohort 01!',
+          files: [file],
+        });
+        setNotice('Pass shared successfully.');
+      } else if (navigator.share) {
+        await navigator.share({
+          title: 'My Winter of Code Society Pass',
+          text: 'I’m part of Winter of Code Society — Cohort 01!',
+          url: window.location.href,
+        });
+        setNotice('Share sheet opened.');
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(window.location.href);
+        setNotice('Link copied. Share it with your pass PNG.');
+      } else {
+        setNotice('Save your PNG, then share it from your device.');
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error(error);
+        setNotice('Could not share automatically. Save your PNG and share it manually.');
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const ticketName = issued ? name.trim() : 'YOUR NAME HERE';
 
   return (
@@ -81,7 +120,7 @@ export default function App() {
         <section className="preview-panel">
           <div className="preview-heading">
             <div><p className="step">02 <span> / YOUR ENTRY PASS</span></p><h2>Ticket preview</h2></div>
-            <span className="live"><i /> LIVE</span>
+            
           </div>
 
           <div className={`ticket-wrap ${issued ? 'is-issued' : ''}`}>
@@ -105,9 +144,10 @@ export default function App() {
 
           <div className="actions">
             <button className="download-button" type="button" onClick={downloadTicket} disabled={!issued || busy}><ArrowDownToLine size={16} /> {busy ? 'SAVING…' : 'SAVE PNG'}</button>
+            <button className="share-button" type="button" onClick={shareTicket} disabled={!issued || busy}><Share2 size={16} /> SHARE</button>
             <button className="reset-button" type="button" onClick={resetTicket} aria-label="Create another ticket"><RotateCcw size={16}/></button>
           </div>
-          <p className="interaction-hint">Generate your pass, then save it as a PNG.</p>
+          <p className="interaction-hint">Generate your pass, then save it as a PNG. Share it after this.</p>
           {notice && <p className="notice" role="status">{notice}</p>}
         </section>
       </section>
