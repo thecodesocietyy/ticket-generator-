@@ -126,18 +126,19 @@ export default function App() {
           <div className={`ticket-wrap ${issued ? 'is-issued' : ''}`}>
             <article className="ticket" ref={ticketRef}>
               <div className="ticket-inner">
-                <div className="ticket-topline"><span>THE CODE SOCIETY</span><span>WINTER / 01</span></div>
-                <div className="ticket-mark">✳</div>
-                <p className="ticket-kicker">OFFICIAL PARTICIPANT PASS</p>
-                <h3>WINTER OF<br /><em>CODE SOCIETY</em></h3>
-                <div className="ticket-divider"><span>✳</span></div>
+                <div className="ticket-topline"><span>✳ &nbsp; THE CODE SOCIETY</span><span>01 / 26—27</span></div>
+                <div className="ticket-vertical">WINTER OF CODE SOCIETY</div>
+                <div className="ticket-crest">C<span>S</span></div>
+                <p className="ticket-kicker">OFFICIAL COHORT PASS</p>
+                <h3>WINTER<br /><em>OF CODE.</em></h3>
+                <div className="ticket-rule"><span>✳</span></div>
                 <div className="ticket-details">
-                  <div><small>NAME</small><strong>{ticketName}</strong></div>
-                  <div><small>ROLE</small><strong>{role.toUpperCase()}</strong></div>
+                  <div><small>ISSUED TO</small><strong>{ticketName}</strong></div>
+                  <div><small>ACCESS</small><strong>{role.toUpperCase()}</strong></div>
                 </div>
-                <div className="ticket-bottomline"><span>COHORT 01 · 2026–27</span><span>ADMIT ONE</span></div>
+                <div className="ticket-bottomline"><span>COHORT 01 · WINTER EDITION</span><span>ADMIT ONE</span></div>
+                <div className="ticket-serial">TCS / WOCS / 001</div>
               </div>
-              <div className="ticket-notch left" /><div className="ticket-notch right" />
             </article>
 
           </div>
