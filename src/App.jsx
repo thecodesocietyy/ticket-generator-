@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
-import { ArrowDownToLine, RefreshCw, Upload, Share2 } from 'lucide-react';
+import { ArrowDownToLine, RefreshCw, Upload, Share2, Linkedin } from 'lucide-react';
 
 const ROLES = ['Contributor', 'Mentor', 'Project Admin', 'Campus Ambassador', 'Core Team'];
 const SOCIETY_LOGO = 'data:image/webp;base64,UklGRmQFAABXRUJQVlA4IFgFAACwHwCdASq0ALQAPsFgqlAnpaOioZSZwPAYCWdu4Pvpuqiug36Bz/jca6M8uU07ldJkIi28AnD9YmFRfjipIC8dn+lEiMCvVOJT4+5nvWANvpCUatAP5YecwwkThgh4VmonPFM3I5H9/h6utB3HTK/S/iQt9H4cFK22Rjf33MQsnf7QtGA1l2905XYMTJajCL5Z0EKczOiQ5i01oOvE2D9csY08GBWXzzpc7eLW37rzWhwoyqd98TyFMR8YKOH98dNWHzyGD7nr1Yfbv0zR4bQ9nTqUo0JLdXw9/C5Mdl3De1ecrNxw1HM6+PIUBrdHwvgo4LUSOnDjs8TpZdg26qPRd6SNAMTwAP7PDGXJ+l7/I7frolTK5MZnbT9le/FQCT5E9bvQ8g+8vQlqQvpZQE54qTUV7BEKfbHDvekpCsE2r0Xqq7UfTYUz4/X8CUL/91V4opTYzAL6x7tenayYMeMYEv/PUiCFqe+pT/v2fxIP4NsfpWOz11lnD2+ru1Mqv5KPhiV97CzA6YZ41n4LAgyxNixWOT4YesbmYbNvJ0hBdmXnzNL7ccltNsysM6jGCtwSTH/D73eLstyFxXSVeEBLAvCxqGe37vmXMEhu6VhCi1R+zB0SZg2039IAQqmbtOuuL697gD5TM/pUAGYFNqoZIOmr4gKbflafHkBdjY6cOD9bRm/VnPkd1uoBLsoW6lJYLup+dkzoFFlyWIjq1hqh94alK75CruBl0qEmn44vyuY0+Pzq83EHIkBJfHzrYF2H9DMo+sD6sK51qtosJGXCMFTfL/kbcPSHqI2gRz05HQyLPSh+P0kkNRkgkSz0eY2xLrHwGm6owWx3xvVv2A5fXV1bwRBSTaGMcO8/ilwylrKTT8dQVlCI2CvleMf3h7MNpIqCCfqT+8v4pbGuJxGTIGxj97EkWqr2mZtoHlHRBqtqLx/VLb5e4YoZbOPANgrxxvyWwq6/x2PmPwKHya+4r8T3dQDDL8OgVpfSvexpD8o+87x4hFdXAI5gVdo08ZWzcSCGFewHUu3vVffyRRRq83EoNVuaFBT3ypLgom04apmeSNBMyxUF58hHqzuWqZ8kEhZ7QmK0lkAQp5+yPNZu6SbKD+qcP1TP2Hgn+YJmQ24CUj7DGMoBSri8dfhTx3svKC9Txy9Ae1PgLxKsGUuMw0/I1eETiEJwv58Eu/C0b/m4j68odKZOWduXHrf76PrURJ4g1xGTnFCut5sOtxt9uMs0X/XoQRQdBo6kucVzAW2J6fRQZZUzbxvstCQGCfieXH2iaOxfy6iK3dIEu6j4C39jTWCSwVa7VEOkzlG47+Sa426rJd5OQY3jlfvtjX2m6I9joDwtfug2UyYbyYNQQSu+f+oGKkq5z1oPl2y8EnetVrwkBP+1ao8L8MAwSHbu5OqRnCoGR57WTiYsBPwGxBcNHSw54hd3tQI8a29Ee/8FU8m4i5NPpBd4WXDjycfBb8HfcUcT9A43mL4sFpchPI6YSmb8sHPVmvW49I36iWjXxI4n7bQq7WMCKpAPHFElQWQOJC/hQPNi2ZPUYeKklXvJZlQ5v/s7PdYp+1gu3BEu3K6PuhwlLF36PL8r5wxtEfZV6oMYTyDOfMRiK4bvmiYCRd91sExuPlbsNVrnF+psWKvjccrpCFJhSmDCfIo31JP4idf6atk0+arwHa53kb6vEErFi1lb6AZTHLPhkOtxlBdIknFGpBjqdHCVZIb1Twcmm9Ej18NSPoGXA4OXXWt7mCqk46MfRsvcFiKo0RYKp9SbYGXlYDDjY/g3SCydJK0ZecB2DlwSU0AzdC3LEV40NZJAAAA=';
@@ -83,6 +83,20 @@ export default function App() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const shareOnLinkedIn = () => {
+    if (!name.trim()) return;
+    const post = `I'm excited to share that I'm participating in Winter of Code Society (WoCS) Season 1 by The Code Society!
+
+I'll be contributing to real-world open-source projects, learning from the community, and building practical experience along the way. Looking forward to collaborating, learning, and making meaningful contributions!
+
+Learn more: https://thecodesociety.in/
+
+#WoCSSeason1 #WinterOfCodeSociety #TheCodeSociety #OpenSource #OpenSourceContribution #GitHub #DeveloperCommunity #StudentDevelopers #LearnByBuilding #BuildInPublic #TechCommunity #CodingJourney #SoftwareDevelopment #OpenSourceCommunity`;
+    const url = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(post)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setNotice('LinkedIn opened with your post. Download your ID card and attach it before publishing.');
   };
 
   const handlePhoto = event => {
@@ -175,8 +189,9 @@ export default function App() {
           <div className="preview-actions">
             <button type="button" className="download-button" onClick={downloadCard} disabled={!name.trim() || busy}><ArrowDownToLine size={16} /> DOWNLOAD PNG</button>
             <button type="button" className="share-button" onClick={shareCard} disabled={!name.trim() || busy}><Share2 size={16} /> SHARE</button>
+            <button type="button" className="linkedin-button" onClick={shareOnLinkedIn} disabled={!name.trim()}><Linkedin size={16} /> SHARE ON LINKEDIN</button>
           </div>
-          <p className="preview-hint">Your card updates instantly. Download the image and post it on LinkedIn.</p>
+          <p className="preview-hint">Your card updates instantly. Use Share on LinkedIn to open a pre-written post, then attach your downloaded card.</p>
           {notice && <p className="notice" role="status">{notice}</p>}
         </section>
       </section>
