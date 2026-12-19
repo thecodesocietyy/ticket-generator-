@@ -150,8 +150,9 @@ export default function App() {
         <section className="preview-panel">
           <div className="section-label">02 <span>LIVE PREVIEW</span></div>
           <div className="card-stage">
-            <div className="lanyard"><div className="strap" /><div className="clip" /></div>
-            <article className="id-card" ref={cardRef}>
+            <div className="badge-export" ref={cardRef}>
+              <div className="lanyard"><div className="strap" /><div className="strap-band" /><div className="clip" /></div>
+              <article className="id-card">
               <div className="card-circuit circuit-top" />
               <div className="card-circuit circuit-left" />
               <div className="card-circuit circuit-right" />
@@ -167,7 +168,9 @@ export default function App() {
               <div className="role-pill"><span>ROLE:</span> {role.toUpperCase()}</div>
               <div className="card-footer">BY THE CODE SOCIETY <i /> SEASON 1</div>
               <div className="card-hole"><span /></div>
-            </article>
+              <div className="card-sparkle">✦</div>
+              </article>
+            </div>
           </div>
           <div className="preview-actions">
             <button type="button" className="download-button" onClick={downloadCard} disabled={!name.trim() || busy}><ArrowDownToLine size={16} /> DOWNLOAD PNG</button>
