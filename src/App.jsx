@@ -1,28 +1,62 @@
 import { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
-import { ArrowDownToLine, RotateCcw, Share2 } from 'lucide-react';
+import { ArrowDownToLine, RefreshCw, Upload, Share2 } from 'lucide-react';
+
+const ROLES = ['Contributor', 'Mentor', 'Project Admin', 'Campus Ambassador', 'Core Team'];
+
+const AVATARS = [
+  { bg: '#e8c5b2', skin: '#a96545', hair: '#201817', shirt: '#252a42', hairPath: 'M39 65 Q35 24 76 23 Q115 25 111 67 Q99 45 80 46 Q57 44 39 65Z' },
+  { bg: '#c8d6d1', skin: '#e0a77e', hair: '#3b2923', shirt: '#315b56', hairPath: 'M37 68 Q30 20 76 20 Q122 20 115 70 L105 54 Q88 39 75 43 Q55 39 44 57Z' },
+  { bg: '#d8c8e8', skin: '#70432f', hair: '#17151a', shirt: '#563b69', hairPath: 'M38 68 Q28 18 77 19 Q125 20 114 70 L108 40 Q87 30 74 39 Q53 33 42 52Z' },
+  { bg: '#e5d8b8', skin: '#c9855f', hair: '#5a3426', shirt: '#8b3f4a', hairPath: 'M37 64 Q34 22 77 20 Q119 20 115 66 Q106 47 95 43 Q76 55 52 43Z' },
+  { bg: '#c5d4e7', skin: '#8b543d', hair: '#25202b', shirt: '#344d70', hairPath: 'M36 68 Q30 18 77 18 Q124 19 116 68 Q104 44 91 43 Q65 32 43 54Z' },
+  { bg: '#e6c9cb', skin: '#efbd98', hair: '#6a3e2c', shirt: '#684c57', hairPath: 'M36 69 Q32 20 77 20 Q122 20 116 69 L107 48 Q94 38 81 41 Q57 37 43 56Z' },
+];
+
+function Avatar({ variant }) {
+  const a = AVATARS[variant % AVATARS.length];
+  return (
+    <svg className="avatar-art" viewBox="0 0 152 152" role="img" aria-label="Random illustrated avatar">
+      <rect width="152" height="152" rx="18" fill={a.bg} />
+      <circle cx="76" cy="75" r="48" fill="#ffffff" opacity=".13" />
+      <path d="M18 152 Q24 112 52 108 L100 108 Q128 115 134 152Z" fill={a.shirt} />
+      <path d="M61 98 L61 117 Q76 132 91 117 L91 98Z" fill={a.skin} />
+      <ellipse cx="76" cy="75" rx="36" ry="43" fill={a.skin} />
+      <path d={a.hairPath} fill={a.hair} />
+      <path d="M40 72 Q33 85 43 96 L48 76Z M112 72 Q120 84 109 97 L105 76Z" fill={a.skin} />
+      <ellipse cx="62" cy="76" rx="3" ry="4" fill="#2b1b18" />
+      <ellipse cx="90" cy="76" rx="3" ry="4" fill="#2b1b18" />
+      <path d="M68 96 Q76 102 84 96" fill="none" stroke="#7e3e38" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M55 65 Q62 61 68 65 M84 65 Q91 61 97 65" fill="none" stroke={a.hair} strokeWidth="3" strokeLinecap="round" />
+      <path d="M76 78 L72 88 L79 89" fill="none" stroke="#8d5343" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function App() {
   const [name, setName] = useState('');
   const [role, setRole] = useState('Contributor');
+  const [photo, setPhoto] = useState('');
+  const [avatar, setAvatar] = useState(() => Math.floor(Math.random() * AVATARS.length));
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
-  const ticketRef = useRef(null);
+  const cardRef = useRef(null);
+  const fileRef = useRef(null);
 
-  const downloadTicket = async () => {
-    if (!ticketRef.current || !name.trim() || !role.trim() || busy) return;
+  const downloadCard = async () => {
+    if (!cardRef.current || !name.trim() || busy) return;
     setBusy(true);
     try {
-      const image = await toPng(ticketRef.current, {
+      const dataUrl = await toPng(cardRef.current, {
         pixelRatio: 3,
         cacheBust: true,
-        backgroundColor: '#211a1b',
+        backgroundColor: '#4b0d19',
       });
-      const link = document.createElement('a');
-      link.download = `wocs-participant-card-${name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
-      link.href = image;
-      link.click();
-      setNotice('Your card has been downloaded. Share it on LinkedIn!');
+      const anchor = document.createElement('a');
+      anchor.download = `wocs-season-1-${name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+      anchor.href = dataUrl;
+      anchor.click();
+      setNotice('Card downloaded. Add it to your LinkedIn post.');
     } catch (error) {
       console.error(error);
       setNotice('Could not download the card. Please try again.');
@@ -31,153 +65,120 @@ export default function App() {
     }
   };
 
-  const shareTicket = async () => {
-    if (!ticketRef.current || !name.trim() || !role.trim() || busy) return;
+  const shareCard = async () => {
+    if (!cardRef.current || !name.trim() || busy) return;
     setBusy(true);
     try {
-      const dataUrl = await toPng(ticketRef.current, { pixelRatio: 3, cacheBust: true });
+      const dataUrl = await toPng(cardRef.current, { pixelRatio: 3, cacheBust: true });
       const blob = await (await fetch(dataUrl)).blob();
       const file = new File([blob], 'wocs-participant-card.png', { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-        await navigator.share({
-          title: 'My Winter of Code Society participant card',
-          text: 'I’m joining Winter of Code Society 2026–27!',
-          files: [file],
-        });
-      } else if (navigator.share) {
-        await navigator.share({
-          title: 'Winter of Code Society 2026–27',
-          text: 'I’m joining Winter of Code Society 2026–27!',
-          url: window.location.href,
-        });
+        await navigator.share({ title: 'My WoCS participant card', text: 'I’m joining Winter of Code Society — Season 1!', files: [file] });
       } else {
         setNotice('Download your card and attach it to your LinkedIn post.');
       }
     } catch (error) {
-      if (error.name !== 'AbortError') {
-        console.error(error);
-        setNotice('Sharing is unavailable here. Download the PNG and share it manually.');
-      }
+      if (error.name !== 'AbortError') setNotice('Sharing is unavailable here. Download the PNG and share it manually.');
     } finally {
       setBusy(false);
     }
   };
 
-  const resetCard = () => {
-    setName('');
-    setRole('Contributor');
-    setNotice('');
+  const handlePhoto = event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setNotice('Please choose an image file.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setNotice('Please choose a photo under 5 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setPhoto(String(reader.result));
+      setNotice('');
+    };
+    reader.readAsDataURL(file);
   };
 
-  const canDownload = Boolean(name.trim() && role.trim());
+  const useAvatar = () => {
+    setPhoto('');
+    setAvatar(current => (current + 1 + Math.floor(Math.random() * (AVATARS.length - 1))) % AVATARS.length);
+    if (fileRef.current) fileRef.current.value = '';
+  };
 
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="wordmark" href="https://thecodesociety.in/">
-          <span>✳</span> THE CODE SOCIETY
-        </a>
-        <span className="edition">WINTER EDITION <i /> 2026—27</span>
+        <a className="wordmark" href="https://thecodesociety.in/"><span className="brand-star">✦</span> THE CODE SOCIETY</a>
+        <span className="edition">WINTER OF CODE SOCIETY <b /> 2026—27</span>
       </header>
 
       <section className="intro">
-        <p className="eyebrow">YOUR JOURNEY STARTS HERE</p>
-        <h1>Make your <em>mark.</em></h1>
-        <p className="intro-copy">
-          Create your Winter of Code Society participant card.<br />
-          Add your details, download it, and share it with your network.
-        </p>
+        <p className="eyebrow">YOUR COMMUNITY. YOUR CONTRIBUTION. YOUR CARD.</p>
+        <h1>Make it <em>official.</em></h1>
+        <p className="intro-copy">Build your WoCS identity card, then share it with your network.</p>
       </section>
 
       <section className="workspace">
-        <form className="form-panel" onSubmit={event => event.preventDefault()}>
-          <p className="step">01 <span> / PERSONALISE YOUR CARD</span></p>
-          <h2>Your details</h2>
-          <label>
-            YOUR NAME
-            <input
-              value={name}
-              onChange={event => setName(event.target.value)}
-              placeholder="Enter your full name"
-              maxLength={42}
-              autoComplete="name"
-              required
-            />
-          </label>
-          <label>
-            YOUR ROLE
-            <input
-              value={role}
-              onChange={event => setRole(event.target.value)}
-              placeholder="e.g. Contributor, Mentor, Project Admin"
-              maxLength={32}
-              required
-            />
-          </label>
-          <button className="primary-button" type="button" onClick={downloadTicket} disabled={!canDownload || busy}>
-            <ArrowDownToLine size={17} /> {busy ? 'PREPARING…' : 'DOWNLOAD YOUR CARD'} <span>↗</span>
+        <section className="form-panel">
+          <div className="section-label">01 <span>PERSONALISE YOUR CARD</span></div>
+          <h2>Make it yours.</h2>
+          <label className="field-label" htmlFor="participant-name">FULL NAME</label>
+          <input id="participant-name" className="text-input" value={name} onChange={e => setName(e.target.value)} placeholder="Enter your name" maxLength={34} autoComplete="name" />
+          <label className="field-label" htmlFor="participant-role">SELECT YOUR ROLE</label>
+          <select id="participant-role" className="text-input role-select" value={role} onChange={e => setRole(e.target.value)}>
+            {ROLES.map(item => <option key={item} value={item}>{item}</option>)}
+          </select>
+
+          <div className="field-label photo-label">PROFILE PHOTO</div>
+          <div className="photo-controls">
+            <button className="photo-button" type="button" onClick={() => fileRef.current?.click()}><Upload size={15} /> UPLOAD PHOTO</button>
+            <button className="avatar-button" type="button" onClick={useAvatar}><RefreshCw size={14} /> RANDOM AVATAR</button>
+            <input ref={fileRef} className="hidden-file" type="file" accept="image/*" onChange={handlePhoto} />
+          </div>
+          <p className="helper-text">Choose a photo or use a randomly generated illustrated avatar. JPG, PNG or WEBP · Max 5 MB.</p>
+
+          <button className="primary-button" type="button" onClick={downloadCard} disabled={!name.trim() || busy}>
+            <ArrowDownToLine size={17} /> {busy ? 'PREPARING CARD…' : 'DOWNLOAD ID CARD'} <span>↗</span>
           </button>
-          <p className="form-note">Your card updates as you type. No account or sign-in needed.</p>
-        </form>
+          <p className="privacy-note">Your photo stays in this browser and is only included in the image you download.</p>
+        </section>
 
         <section className="preview-panel">
-          <div className="preview-heading">
-            <div>
-              <p className="step">02 <span> / LIVE PREVIEW</span></p>
-              <h2>Your participant card</h2>
-            </div>
-          </div>
-
-          <div className="ticket-wrap">
-            <article className="ticket" ref={ticketRef}>
-              <div className="ticket-inner">
-                <div className="ticket-topline">
-                  <span>✳ &nbsp; THE CODE SOCIETY</span>
-                  <span>2026—27</span>
-                </div>
-                <div className="ticket-vertical">WINTER OF CODE SOCIETY</div>
-                <p className="ticket-kicker">WINTER COHORT · PARTICIPANT CARD</p>
-                <h3 className="ticket-title">WoCS</h3>
-                <div className="ticket-rule"><span>✳</span></div>
-                <div className="ticket-details">
-                  <div>
-                    <small>NAME</small>
-                    <strong>{name.trim() || 'YOUR NAME'}</strong>
-                  </div>
-                  <div>
-                    <small>ROLE</small>
-                    <strong>{role.trim() || 'YOUR ROLE'}</strong>
-                  </div>
-                </div>
-                <div className="ticket-bottomline">
-                  <span>60 DAYS · OPEN SOURCE · REAL PROJECTS</span>
-                  <span>28 DEC 2026</span>
-                </div>
-                <div className="ticket-serial">THE CODE SOCIETY · WoCS 2026—27</div>
+          <div className="section-label">02 <span>LIVE PREVIEW</span></div>
+          <div className="card-stage">
+            <div className="lanyard"><div className="strap" /><div className="clip" /></div>
+            <article className="id-card" ref={cardRef}>
+              <div className="card-circuit circuit-top" />
+              <div className="card-circuit circuit-left" />
+              <div className="card-circuit circuit-right" />
+              <div className="card-brand"><span className="brand-emblem">✦</span><span>THE CODE<br />SOCIETY</span></div>
+              <div className="card-heading">
+                <h2>WoCS SEASON 1</h2>
+                <p>by The Code Society</p>
               </div>
+              <div className="portrait-frame">
+                {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
+              </div>
+              <div className="participant-name">{name.trim() || 'YOUR NAME'}</div>
+              <div className="role-pill"><span>ROLE:</span> {role.toUpperCase()}</div>
+              <div className="card-footer">BY THE CODE SOCIETY <i /> SEASON 1</div>
+              <div className="card-hole"><span /></div>
             </article>
           </div>
-
-          <div className="actions">
-            <button className="download-button" type="button" onClick={downloadTicket} disabled={!canDownload || busy}>
-              <ArrowDownToLine size={16} /> DOWNLOAD PNG
-            </button>
-            <button className="share-button" type="button" onClick={shareTicket} disabled={!canDownload || busy}>
-              <Share2 size={16} /> SHARE
-            </button>
-            <button className="reset-button" type="button" onClick={resetCard} aria-label="Reset card">
-              <RotateCcw size={16} />
-            </button>
+          <div className="preview-actions">
+            <button type="button" className="download-button" onClick={downloadCard} disabled={!name.trim() || busy}><ArrowDownToLine size={16} /> DOWNLOAD PNG</button>
+            <button type="button" className="share-button" onClick={shareCard} disabled={!name.trim() || busy}><Share2 size={16} /> SHARE</button>
           </div>
-          <p className="interaction-hint">Download the high-resolution PNG and post it on LinkedIn.</p>
+          <p className="preview-hint">Your card updates instantly. Download the image and post it on LinkedIn.</p>
           {notice && <p className="notice" role="status">{notice}</p>}
         </section>
       </section>
 
-      <footer>
-        <span>THE CODE SOCIETY</span>
-        <span>TURNING STUDENTS INTO CONTRIBUTORS.</span>
-      </footer>
+      <footer><span>THE CODE SOCIETY</span><span>TURNING STUDENTS INTO CONTRIBUTORS.</span></footer>
     </main>
   );
 }
