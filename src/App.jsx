@@ -168,7 +168,6 @@ export default function App() {
               <div className="role-pill"><span>ROLE:</span> {role.toUpperCase()}</div>
               <div className="card-footer">BY THE CODE SOCIETY <i /> SEASON 1</div>
               <div className="card-hole"><span /></div>
-              <div className="card-sparkle">✦</div>
               </article>
             </div>
           </div>
