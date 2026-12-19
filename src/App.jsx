@@ -127,7 +127,7 @@ Learn more: https://thecodesociety.in/
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="wordmark" href="https://thecodesociety.in/"><span className="brand-star">✦</span> THE CODE SOCIETY</a>
+        <a className="wordmark" href="https://thecodesociety.in/"><img className="header-logo" src={SOCIETY_LOGO} alt="" /> <span>THE CODE SOCIETY</span></a>
         <span className="edition">WINTER OF CODE SOCIETY <b /> 2026—27</span>
       </header>
 
