@@ -3,6 +3,7 @@ import { toPng } from 'html-to-image';
 import { ArrowDownToLine, RefreshCw, Upload, Share2 } from 'lucide-react';
 
 const ROLES = ['Contributor', 'Mentor', 'Project Admin', 'Campus Ambassador', 'Core Team'];
+const SOCIETY_LOGO = 'data:image/webp;base64,UklGRmQFAABXRUJQVlA4IFgFAACwHwCdASq0ALQAPsFgqlAnpaOioZSZwPAYCWdu4Pvpuqiug36Bz/jca6M8uU07ldJkIi28AnD9YmFRfjipIC8dn+lEiMCvVOJT4+5nvWANvpCUatAP5YecwwkThgh4VmonPFM3I5H9/h6utB3HTK/S/iQt9H4cFK22Rjf33MQsnf7QtGA1l2905XYMTJajCL5Z0EKczOiQ5i01oOvE2D9csY08GBWXzzpc7eLW37rzWhwoyqd98TyFMR8YKOH98dNWHzyGD7nr1Yfbv0zR4bQ9nTqUo0JLdXw9/C5Mdl3De1ecrNxw1HM6+PIUBrdHwvgo4LUSOnDjs8TpZdg26qPRd6SNAMTwAP7PDGXJ+l7/I7frolTK5MZnbT9le/FQCT5E9bvQ8g+8vQlqQvpZQE54qTUV7BEKfbHDvekpCsE2r0Xqq7UfTYUz4/X8CUL/91V4opTYzAL6x7tenayYMeMYEv/PUiCFqe+pT/v2fxIP4NsfpWOz11lnD2+ru1Mqv5KPhiV97CzA6YZ41n4LAgyxNixWOT4YesbmYbNvJ0hBdmXnzNL7ccltNsysM6jGCtwSTH/D73eLstyFxXSVeEBLAvCxqGe37vmXMEhu6VhCi1R+zB0SZg2039IAQqmbtOuuL697gD5TM/pUAGYFNqoZIOmr4gKbflafHkBdjY6cOD9bRm/VnPkd1uoBLsoW6lJYLup+dkzoFFlyWIjq1hqh94alK75CruBl0qEmn44vyuY0+Pzq83EHIkBJfHzrYF2H9DMo+sD6sK51qtosJGXCMFTfL/kbcPSHqI2gRz05HQyLPSh+P0kkNRkgkSz0eY2xLrHwGm6owWx3xvVv2A5fXV1bwRBSTaGMcO8/ilwylrKTT8dQVlCI2CvleMf3h7MNpIqCCfqT+8v4pbGuJxGTIGxj97EkWqr2mZtoHlHRBqtqLx/VLb5e4YoZbOPANgrxxvyWwq6/x2PmPwKHya+4r8T3dQDDL8OgVpfSvexpD8o+87x4hFdXAI5gVdo08ZWzcSCGFewHUu3vVffyRRRq83EoNVuaFBT3ypLgom04apmeSNBMyxUF58hHqzuWqZ8kEhZ7QmK0lkAQp5+yPNZu6SbKD+qcP1TP2Hgn+YJmQ24CUj7DGMoBSri8dfhTx3svKC9Txy9Ae1PgLxKsGUuMw0/I1eETiEJwv58Eu/C0b/m4j68odKZOWduXHrf76PrURJ4g1xGTnFCut5sOtxt9uMs0X/XoQRQdBo6kucVzAW2J6fRQZZUzbxvstCQGCfieXH2iaOxfy6iK3dIEu6j4C39jTWCSwVa7VEOkzlG47+Sa426rJd5OQY3jlfvtjX2m6I9joDwtfug2UyYbyYNQQSu+f+oGKkq5z1oPl2y8EnetVrwkBP+1ao8L8MAwSHbu5OqRnCoGR57WTiYsBPwGxBcNHSw54hd3tQI8a29Ee/8FU8m4i5NPpBd4WXDjycfBb8HfcUcT9A43mL4sFpchPI6YSmb8sHPVmvW49I36iWjXxI4n7bQq7WMCKpAPHFElQWQOJC/hQPNi2ZPUYeKklXvJZlQ5v/s7PdYp+1gu3BEu3K6PuhwlLF36PL8r5wxtEfZV6oMYTyDOfMRiK4bvmiYCRd91sExuPlbsNVrnF+psWKvjccrpCFJhSmDCfIo31JP4idf6atk0+arwHa53kb6vEErFi1lb6AZTHLPhkOtxlBdIknFGpBjqdHCVZIb1Twcmm9Ej18NSPoGXA4OXXWt7mCqk46MfRsvcFiKo0RYKp9SbYGXlYDDjY/g3SCydJK0ZecB2DlwSU0AzdC3LEV40NZJAAAA=';
 
 const AVATARS = [
   { bg: '#e8c5b2', skin: '#a96545', hair: '#201817', shirt: '#252a42', hairPath: 'M39 65 Q35 24 76 23 Q115 25 111 67 Q99 45 80 46 Q57 44 39 65Z' },
@@ -156,7 +157,7 @@ export default function App() {
               <div className="card-circuit circuit-top" />
               <div className="card-circuit circuit-left" />
               <div className="card-circuit circuit-right" />
-              <div className="card-brand"><span className="brand-emblem">✦</span><span>THE CODE<br />SOCIETY</span></div>
+              <div className="card-brand"><img className="society-logo" src={SOCIETY_LOGO} alt="The Code Society logo" /><span>THE CODE<br />SOCIETY</span></div>
               <div className="card-heading">
                 <h2>WoCS SEASON 1</h2>
                 <p>by The Code Society</p>
@@ -166,7 +167,7 @@ export default function App() {
               </div>
               <div className="participant-name">{name.trim() || 'YOUR NAME'}</div>
               <div className="role-pill"><span>ROLE:</span> {role.toUpperCase()}</div>
-              <div className="card-footer">BY THE CODE SOCIETY <i /> SEASON 1</div>
+              <div className="card-footer">THE CODE SOCIETY <i /> SEASON 1</div>
               <div className="card-hole"><span /></div>
               </article>
             </div>
