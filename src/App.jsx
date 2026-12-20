@@ -166,13 +166,16 @@ Learn more: https://thecodesociety.in/
           <div className="section-label">02 <span>LIVE PREVIEW</span></div>
           <div className="card-stage">
             <div className="share-card" ref={cardRef}>
-              <div className="card-heading">WoCS Season 1</div>
-              <div className="card-byline"><span>by</span><strong>The Code Society</strong></div>
+              <div className="card-topline"><span>OPEN SOURCE · COMMUNITY · BUILD</span><span className="card-season-mark">01 / 26</span></div>
+              <div className="card-heading"><strong>WOCS</strong><span>SEASON 01</span></div>
+              <div className="card-byline"><span>BY</span><strong>THE CODE SOCIETY</strong></div>
               <div className="card-portrait">
                 {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
               </div>
               <div className="card-participant-name">{name.trim() || 'YOUR NAME'}</div>
+              <div className="card-name-rule" />
               <div className="card-participant-role">{role}</div>
+              <div className="card-footer-mark"><span>TURNING STUDENTS INTO CONTRIBUTORS</span><b>✳</b></div>
             </div>
           </div>
           <div className="preview-actions">
