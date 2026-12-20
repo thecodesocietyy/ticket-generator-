@@ -172,12 +172,8 @@ Learn more: https://thecodesociety.in/
               <div className="badge-clip"><i /></div>
               <div className="physical-badge">
                 <div className="badge-clear-edge">
-                  <div className="badge-electronics">
-                    <div className="pcb-lines" />
-                    <i className="pcb-chip-a" /><i className="pcb-chip-b" /><i className="pcb-led" />
-                    <span className="pcb-pin-row" />
-                  </div>
                   <div className="badge-paper">
+                    <div className="badge-brand"><img src={SOCIETY_LOGO} alt="The Code Society logo" /><strong>THE CODE SOCIETY</strong></div>
                     <div className="badge-heading">WINTER OF CODE SOCIETY</div>
                     <div className="badge-season">SEASON 01</div>
                     <div className="badge-subheading">BY THE CODE SOCIETY</div>
@@ -186,10 +182,7 @@ Learn more: https://thecodesociety.in/
                     </div>
                     <div className="badge-name">{name.trim() || 'YOUR NAME'}</div>
                     <div className="badge-role">{role || 'POSITION'}</div>
-                    <div className="badge-black-strip">
-                      <div className="badge-barcode">{Array.from({length:62},(_,i)=><i key={i} />)}</div>
-                      <strong>THE CODE SOCIETY</strong>
-                    </div>
+                    <div className="badge-black-strip"><strong>WINTER OF CODE SOCIETY · SEASON 01</strong></div>
                   </div>
                   <div className="badge-reflection" />
                 </div>
