@@ -143,10 +143,8 @@ Learn more: https://thecodesociety.in/
           <h2>Create your card.</h2>
           <label className="field-label" htmlFor="participant-name">FULL NAME</label>
           <input id="participant-name" className="text-input" value={name} onChange={e => setName(e.target.value)} placeholder="Enter your name" maxLength={34} autoComplete="name" />
-          <label className="field-label" htmlFor="participant-role">SELECT YOUR ROLE</label>
-          <select id="participant-role" className="text-input role-select" value={role} onChange={e => setRole(e.target.value)}>
-            {ROLES.map(item => <option key={item} value={item}>{item}</option>)}
-          </select>
+          <label className="field-label" htmlFor="participant-role">POSITION / ROLE</label>
+          <input id="participant-role" className="text-input" value={role} onChange={e => setRole(e.target.value)} placeholder="e.g. Contributor" maxLength={28} />
 
           <div className="field-label photo-label">PROFILE PHOTO</div>
           <div className="photo-controls">
@@ -165,17 +163,37 @@ Learn more: https://thecodesociety.in/
         <section className="preview-panel">
           <div className="section-label">02 <span>LIVE PREVIEW</span></div>
           <div className="card-stage">
-            <div className="share-card" ref={cardRef}>
-              <div className="card-topline"><span>OPEN SOURCE · COMMUNITY · BUILD</span><span className="card-season-mark">01 / 26</span></div>
-              <div className="card-heading"><strong>WOCS</strong><span>SEASON 01</span></div>
-              <div className="card-byline"><span>BY</span><strong>THE CODE SOCIETY</strong></div>
-              <div className="card-portrait">
-                {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
+            <div className="scene-export" ref={cardRef}>
+              <div className="scene-laptop" />
+              <div className="scene-cable" />
+              <div className="scene-keyboard"><div className="key-grid">{Array.from({length:20},(_,i)=><i key={i} />)}</div></div>
+              <div className="scene-chip"><i /><i /><i /><i /><b /></div>
+              <div className="badge-lanyard"><span /></div>
+              <div className="badge-clip"><i /></div>
+              <div className="physical-badge">
+                <div className="badge-clear-edge">
+                  <div className="badge-electronics">
+                    <div className="pcb-lines" />
+                    <i className="pcb-chip-a" /><i className="pcb-chip-b" /><i className="pcb-led" />
+                    <span className="pcb-pin-row" />
+                  </div>
+                  <div className="badge-paper">
+                    <div className="badge-heading">WINTER OF CODE SOCIETY</div>
+                    <div className="badge-season">SEASON 01</div>
+                    <div className="badge-subheading">BY THE CODE SOCIETY</div>
+                    <div className="badge-photo">
+                      {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
+                    </div>
+                    <div className="badge-name">{name.trim() || 'YOUR NAME'}</div>
+                    <div className="badge-role">{role || 'POSITION'}</div>
+                    <div className="badge-black-strip">
+                      <div className="badge-barcode">{Array.from({length:62},(_,i)=><i key={i} />)}</div>
+                      <strong>THE CODE SOCIETY</strong>
+                    </div>
+                  </div>
+                  <div className="badge-reflection" />
+                </div>
               </div>
-              <div className="card-participant-name">{name.trim() || 'YOUR NAME'}</div>
-              <div className="card-name-rule" />
-              <div className="card-participant-role">{role}</div>
-              <div className="card-footer-mark"><span>TURNING STUDENTS INTO CONTRIBUTORS</span><b>✳</b></div>
             </div>
           </div>
           <div className="preview-actions">
