@@ -166,24 +166,45 @@ Learn more: https://thecodesociety.in/
           <div className="section-label">02 <span>LIVE PREVIEW</span></div>
           <div className="card-stage">
             <div className="badge-export" ref={cardRef}>
-              <div className="lanyard"><div className="strap" /><div className="strap-band" /><div className="clip" /></div>
+              <div className="workbench-tools tool-tweezers" />
+              <div className="lanyard">
+                <div className="strap" />
+                <div className="strap-band" />
+                <div className="clip-ring" />
+                <div className="clip-hook" />
+              </div>
               <article className="id-card">
-              <div className="card-circuit circuit-top" />
-              <div className="card-circuit circuit-left" />
-              <div className="card-circuit circuit-right" />
-              <div className="card-brand"><img className="society-logo" src={SOCIETY_LOGO} alt="The Code Society logo" /><span>THE CODE<br />SOCIETY</span></div>
-              <div className="card-heading">
-                <h2>WoCS SEASON 1</h2>
-                <p>by The Code Society</p>
-              </div>
-              <div className="portrait-frame">
-                {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
-              </div>
-              <div className="participant-name">{name.trim() || 'YOUR NAME'}</div>
-              <div className="role-pill"><span>ROLE:</span> {role.toUpperCase()}</div>
-              <div className="card-footer">THE CODE SOCIETY <i /> SEASON 1</div>
-              <div className="card-hole"><span /></div>
+                <div className="clear-shell">
+                  <div className="pcb-strip">
+                    <div className="pcb-chip chip-one" /><div className="pcb-chip chip-two" />
+                    <div className="pcb-traces" /><div className="pcb-light" />
+                  </div>
+                  <div className="card-paper">
+                    <div className="card-event">
+                      <img className="society-logo" src={SOCIETY_LOGO} alt="The Code Society logo" />
+                      <div><span>THE CODE SOCIETY PRESENTS</span><strong>WoCS <b>SEASON 1</b></strong><small>WINTER OF CODE SOCIETY</small></div>
+                    </div>
+                    <div className="portrait-frame">
+                      {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
+                    </div>
+                    <div className="participant-name">{name.trim() || 'YOUR NAME'}</div>
+                    <div className="card-data">
+                      <div><span>STATUS</span><strong>PARTICIPANT</strong></div>
+                      <div><span>ROLE</span><strong>{role.toUpperCase()}</strong></div>
+                      <div><span>SEASON</span><strong>01</strong></div>
+                    </div>
+                    <div className="yellow-band">
+                      <div className="barcode" aria-hidden="true">{Array.from({length:42},(_,i)=><i key={i} />)}</div>
+                      <span>THE CODE SOCIETY</span>
+                      <strong>28.12</strong>
+                    </div>
+                  </div>
+                  <div className="shell-glare" />
+                </div>
               </article>
+              <div className="workbench-tools tool-screw screw-one" />
+              <div className="workbench-tools tool-screw screw-two" />
+              <div className="workbench-tools tool-screw screw-three" />
             </div>
           </div>
           <div className="preview-actions">
