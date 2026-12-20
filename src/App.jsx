@@ -190,6 +190,7 @@ Learn more: https://thecodesociety.in/
                 <strong>THE CODE SOCIETY <b>↗</b></strong>
               </div>
             </div>
+          </div>
           <div className="preview-actions">
             <button type="button" className="download-button" onClick={downloadCard} disabled={!name.trim() || busy}><ArrowDownToLine size={16} /> DOWNLOAD PNG</button>
             <button type="button" className="share-button" onClick={shareCard} disabled={!name.trim() || busy}><Share2 size={16} /> SHARE</button>
