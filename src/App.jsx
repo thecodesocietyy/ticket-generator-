@@ -96,7 +96,7 @@ Learn more: https://thecodesociety.in/
 #WoCSSeason1 #WinterOfCodeSociety #TheCodeSociety #OpenSource #OpenSourceContribution #GitHub #DeveloperCommunity #StudentDevelopers #LearnByBuilding #BuildInPublic #TechCommunity #CodingJourney #SoftwareDevelopment #OpenSourceCommunity`;
     const url = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(post)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-    setNotice('LinkedIn opened with your post. Download your ID card and attach it before publishing.');
+    setNotice('LinkedIn opened with your post. Download your card and attach it before publishing.');
   };
 
   const handlePhoto = event => {
@@ -132,15 +132,15 @@ Learn more: https://thecodesociety.in/
       </header>
 
       <section className="intro">
-        <p className="eyebrow">YOUR COMMUNITY. YOUR CONTRIBUTION. YOUR CARD.</p>
-        <h1>Make it <em>official.</em></h1>
-        <p className="intro-copy">Build your WoCS identity card, then share it with your network.</p>
+        <p className="eyebrow">WINTER OF CODE SOCIETY · SEASON 1</p>
+        <h1>Your contribution. <em>Your story.</em></h1>
+        <p className="intro-copy">Create your WoCS card, then share it with your network.</p>
       </section>
 
       <section className="workspace">
         <section className="form-panel">
           <div className="section-label">01 <span>PERSONALISE YOUR CARD</span></div>
-          <h2>Make it yours.</h2>
+          <h2>Create your card.</h2>
           <label className="field-label" htmlFor="participant-name">FULL NAME</label>
           <input id="participant-name" className="text-input" value={name} onChange={e => setName(e.target.value)} placeholder="Enter your name" maxLength={34} autoComplete="name" />
           <label className="field-label" htmlFor="participant-role">SELECT YOUR ROLE</label>
@@ -157,7 +157,7 @@ Learn more: https://thecodesociety.in/
           <p className="helper-text">Choose a photo or use a randomly generated illustrated avatar. JPG, PNG or WEBP · Max 5 MB.</p>
 
           <button className="primary-button" type="button" onClick={downloadCard} disabled={!name.trim() || busy}>
-            <ArrowDownToLine size={17} /> {busy ? 'PREPARING CARD…' : 'DOWNLOAD ID CARD'} <span>↗</span>
+            <ArrowDownToLine size={17} /> {busy ? 'PREPARING CARD…' : 'DOWNLOAD CARD'} <span>↗</span>
           </button>
           <p className="privacy-note">Your photo stays in this browser and is only included in the image you download.</p>
         </section>
@@ -165,48 +165,31 @@ Learn more: https://thecodesociety.in/
         <section className="preview-panel">
           <div className="section-label">02 <span>LIVE PREVIEW</span></div>
           <div className="card-stage">
-            <div className="badge-export" ref={cardRef}>
-              <div className="workbench-tools tool-tweezers" />
-              <div className="lanyard">
-                <div className="strap" />
-                <div className="strap-band" />
-                <div className="clip-ring" />
-                <div className="clip-hook" />
+            <div className="share-card" ref={cardRef}>
+              <div className="card-orbit orbit-one" /><div className="card-orbit orbit-two" />
+              <div className="share-card-top">
+                <img className="society-logo" src={SOCIETY_LOGO} alt="The Code Society logo" />
+                <span>THE CODE SOCIETY</span>
+                <span className="season-tag">2026—27</span>
               </div>
-              <article className="id-card">
-                <div className="clear-shell">
-                  <div className="pcb-strip">
-                    <div className="pcb-chip chip-one" /><div className="pcb-chip chip-two" />
-                    <div className="pcb-traces" /><div className="pcb-light" />
-                  </div>
-                  <div className="card-paper">
-                    <div className="card-event">
-                      <img className="society-logo" src={SOCIETY_LOGO} alt="The Code Society logo" />
-                      <div><span>THE CODE SOCIETY PRESENTS</span><strong>WoCS <b>SEASON 1</b></strong><small>WINTER OF CODE SOCIETY</small></div>
-                    </div>
-                    <div className="portrait-frame">
-                      {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
-                    </div>
-                    <div className="participant-name">{name.trim() || 'YOUR NAME'}</div>
-                    <div className="card-data">
-                      <div><span>STATUS</span><strong>PARTICIPANT</strong></div>
-                      <div><span>ROLE</span><strong>{role.toUpperCase()}</strong></div>
-                      <div><span>SEASON</span><strong>01</strong></div>
-                    </div>
-                    <div className="yellow-band">
-                      <div className="barcode" aria-hidden="true">{Array.from({length:42},(_,i)=><i key={i} />)}</div>
-                      <span>THE CODE SOCIETY</span>
-                      <strong>28.12</strong>
-                    </div>
-                  </div>
-                  <div className="shell-glare" />
+              <div className="card-kicker">WINTER OF CODE SOCIETY</div>
+              <div className="card-title">WO<span>CS</span><small>SEASON 01</small></div>
+              <div className="card-divider" />
+              <div className="card-person">
+                <div className="portrait-frame">
+                  {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
                 </div>
-              </article>
-              <div className="workbench-tools tool-screw screw-one" />
-              <div className="workbench-tools tool-screw screw-two" />
-              <div className="workbench-tools tool-screw screw-three" />
+                <div className="person-copy">
+                  <span>MEET THE CONTRIBUTOR</span>
+                  <strong>{name.trim() || 'YOUR NAME'}</strong>
+                  <em>{role}</em>
+                </div>
+              </div>
+              <div className="card-bottom">
+                <span>BUILD · CONTRIBUTE · GROW</span>
+                <strong>THE CODE SOCIETY <b>↗</b></strong>
+              </div>
             </div>
-          </div>
           <div className="preview-actions">
             <button type="button" className="download-button" onClick={downloadCard} disabled={!name.trim() || busy}><ArrowDownToLine size={16} /> DOWNLOAD PNG</button>
             <button type="button" className="share-button" onClick={shareCard} disabled={!name.trim() || busy}><Share2 size={16} /> SHARE</button>
