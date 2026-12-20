@@ -166,29 +166,13 @@ Learn more: https://thecodesociety.in/
           <div className="section-label">02 <span>LIVE PREVIEW</span></div>
           <div className="card-stage">
             <div className="share-card" ref={cardRef}>
-              <div className="card-orbit orbit-one" /><div className="card-orbit orbit-two" />
-              <div className="share-card-top">
-                <img className="society-logo" src={SOCIETY_LOGO} alt="The Code Society logo" />
-                <span>THE CODE SOCIETY</span>
-                <span className="season-tag">2026—27</span>
+              <div className="card-heading">WoCS Season 1</div>
+              <div className="card-byline"><span>by</span><strong>The Code Society</strong></div>
+              <div className="card-portrait">
+                {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
               </div>
-              <div className="card-kicker">WINTER OF CODE SOCIETY</div>
-              <div className="card-title">WO<span>CS</span><small>SEASON 01</small></div>
-              <div className="card-divider" />
-              <div className="card-person">
-                <div className="portrait-frame">
-                  {photo ? <img src={photo} alt="Participant portrait" /> : <Avatar variant={avatar} />}
-                </div>
-                <div className="person-copy">
-                  <span>MEET THE CONTRIBUTOR</span>
-                  <strong>{name.trim() || 'YOUR NAME'}</strong>
-                  <em>{role}</em>
-                </div>
-              </div>
-              <div className="card-bottom">
-                <span>BUILD · CONTRIBUTE · GROW</span>
-                <strong>THE CODE SOCIETY <b>↗</b></strong>
-              </div>
+              <div className="card-participant-name">{name.trim() || 'YOUR NAME'}</div>
+              <div className="card-participant-role">{role}</div>
             </div>
           </div>
           <div className="preview-actions">
