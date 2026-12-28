@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
-import { ArrowDownToLine, RefreshCw, Upload, Share2, Linkedin } from 'lucide-react';
+import { ArrowDownToLine, Share2, Linkedin } from 'lucide-react';
 
 const ROLES = ['Contributor', 'Project Admin', 'Mentor', 'Campus Advocate'];
 const SOCIETY_LOGO = 'data:image/webp;base64,UklGRmQFAABXRUJQVlA4IFgFAACwHwCdASq0ALQAPsFgqlAnpaOioZSZwPAYCWdu4Pvpuqiug36Bz/jca6M8uU07ldJkIi28AnD9YmFRfjipIC8dn+lEiMCvVOJT4+5nvWANvpCUatAP5YecwwkThgh4VmonPFM3I5H9/h6utB3HTK/S/iQt9H4cFK22Rjf33MQsnf7QtGA1l2905XYMTJajCL5Z0EKczOiQ5i01oOvE2D9csY08GBWXzzpc7eLW37rzWhwoyqd98TyFMR8YKOH98dNWHzyGD7nr1Yfbv0zR4bQ9nTqUo0JLdXw9/C5Mdl3De1ecrNxw1HM6+PIUBrdHwvgo4LUSOnDjs8TpZdg26qPRd6SNAMTwAP7PDGXJ+l7/I7frolTK5MZnbT9le/FQCT5E9bvQ8g+8vQlqQvpZQE54qTUV7BEKfbHDvekpCsE2r0Xqq7UfTYUz4/X8CUL/91V4opTYzAL6x7tenayYMeMYEv/PUiCFqe+pT/v2fxIP4NsfpWOz11lnD2+ru1Mqv5KPhiV97CzA6YZ41n4LAgyxNixWOT4YesbmYbNvJ0hBdmXnzNL7ccltNsysM6jGCtwSTH/D73eLstyFxXSVeEBLAvCxqGe37vmXMEhu6VhCi1R+zB0SZg2039IAQqmbtOuuL697gD5TM/pUAGYFNqoZIOmr4gKbflafHkBdjY6cOD9bRm/VnPkd1uoBLsoW6lJYLup+dkzoFFlyWIjq1hqh94alK75CruBl0qEmn44vyuY0+Pzq83EHIkBJfHzrYF2H9DMo+sD6sK51qtosJGXCMFTfL/kbcPSHqI2gRz05HQyLPSh+P0kkNRkgkSz0eY2xLrHwGm6owWx3xvVv2A5fXV1bwRBSTaGMcO8/ilwylrKTT8dQVlCI2CvleMf3h7MNpIqCCfqT+8v4pbGuJxGTIGxj97EkWqr2mZtoHlHRBqtqLx/VLb5e4YoZbOPANgrxxvyWwq6/x2PmPwKHya+4r8T3dQDDL8OgVpfSvexpD8o+87x4hFdXAI5gVdo08ZWzcSCGFewHUu3vVffyRRRq83EoNVuaFBT3ypLgom04apmeSNBMyxUF58hHqzuWqZ8kEhZ7QmK0lkAQp5+yPNZu6SbKD+qcP1TP2Hgn+YJmQ24CUj7DGMoBSri8dfhTx3svKC9Txy9Ae1PgLxKsGUuMw0/I1eETiEJwv58Eu/C0b/m4j68odKZOWduXHrf76PrURJ4g1xGTnFCut5sOtxt9uMs0X/XoQRQdBo6kucVzAW2J6fRQZZUzbxvstCQGCfieXH2iaOxfy6iK3dIEu6j4C39jTWCSwVa7VEOkzlG47+Sa426rJd5OQY3jlfvtjX2m6I9joDwtfug2UyYbyYNQQSu+f+oGKkq5z1oPl2y8EnetVrwkBP+1ao8L8MAwSHbu5OqRnCoGR57WTiYsBPwGxBcNHSw54hd3tQI8a29Ee/8FU8m4i5NPpBd4WXDjycfBb8HfcUcT9A43mL4sFpchPI6YSmb8sHPVmvW49I36iWjXxI4n7bQq7WMCKpAPHFElQWQOJC/hQPNi2ZPUYeKklXvJZlQ5v/s7PdYp+1gu3BEu3K6PuhwlLF36PL8r5wxtEfZV6oMYTyDOfMRiK4bvmiYCRd91sExuPlbsNVrnF+psWKvjccrpCFJhSmDCfIo31JP4idf6atk0+arwHa53kb6vEErFi1lb6AZTHLPhkOtxlBdIknFGpBjqdHCVZIb1Twcmm9Ej18NSPoGXA4OXXWt7mCqk46MfRsvcFiKo0RYKp9SbYGXlYDDjY/g3SCydJK0ZecB2DlwSU0AzdC3LEV40NZJAAAA=';
@@ -37,12 +37,9 @@ function Avatar({ variant }) {
 export default function App() {
   const [name, setName] = useState('');
   const [role, setRole] = useState('Contributor');
-  const [photo, setPhoto] = useState('');
-  const [avatar, setAvatar] = useState(() => Math.floor(Math.random() * AVATARS.length));
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const cardRef = useRef(null);
-  const fileRef = useRef(null);
 
   const downloadCard = async () => {
     if (!cardRef.current || !name.trim() || busy) return;
@@ -99,30 +96,7 @@ Learn more: https://thecodesociety.in/
     setNotice('LinkedIn opened with your post. Download your card and attach it before publishing.');
   };
 
-  const handlePhoto = event => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setNotice('Please choose an image file.');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setNotice('Please choose a photo under 5 MB.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPhoto(String(reader.result));
-      setNotice('');
-    };
-    reader.readAsDataURL(file);
-  };
 
-  const useAvatar = () => {
-    setPhoto('');
-    setAvatar(current => (current + 1 + Math.floor(Math.random() * (AVATARS.length - 1))) % AVATARS.length);
-    if (fileRef.current) fileRef.current.value = '';
-  };
 
   return (
     <main className="app-shell">
@@ -146,18 +120,9 @@ Learn more: https://thecodesociety.in/
           <label className="field-label" htmlFor="participant-role">POSITION / ROLE</label>
           <select id="participant-role" className="text-input role-select" value={role} onChange={e => setRole(e.target.value)}>{ROLES.map(item => <option key={item} value={item}>{item}</option>)}</select>
 
-          <div className="field-label photo-label">PROFILE PHOTO</div>
-          <div className="photo-controls">
-            <button className="photo-button" type="button" onClick={() => fileRef.current?.click()}><Upload size={15} /> UPLOAD PHOTO</button>
-            <button className="avatar-button" type="button" onClick={useAvatar}><RefreshCw size={14} /> RANDOM AVATAR</button>
-            <input ref={fileRef} className="hidden-file" type="file" accept="image/*" onChange={handlePhoto} />
-          </div>
-          <p className="helper-text">Choose a photo or use a randomly generated illustrated avatar. JPG, PNG or WEBP · Max 5 MB.</p>
-
           <button className="primary-button" type="button" onClick={downloadCard} disabled={!name.trim() || busy}>
             <ArrowDownToLine size={17} /> {busy ? 'PREPARING CARD…' : 'DOWNLOAD CARD'} <span>↗</span>
           </button>
-          <p className="privacy-note">Your photo stays in this browser and is only included in the image you download.</p>
         </section>
 
         <section className="preview-panel">
@@ -174,13 +139,12 @@ Learn more: https://thecodesociety.in/
                 <div className="badge-clear-edge">
                   <div className="badge-paper">
                     <div className="badge-brand"><img src={SOCIETY_LOGO} alt="The Code Society logo" /><strong>THE CODE SOCIETY</strong></div>
-                    <div className="badge-kicker">THE CODE SOCIETY PRESENTS</div>
                     <div className="badge-heading">WINTER OF</div>
-                    <div className="badge-season">CODE SOCIETY<span> / WoCS</span></div>
+                    <div className="badge-season">CODE SOCIETY<span>WoCS</span></div>
                     <div className="badge-rule" />
                     <div className="badge-name">{name.trim() || 'YOUR NAME'}</div>
                     <div className="badge-role">{role || 'POSITION / ROLE'}</div>
-                    <div className="badge-footer"><span>OFFICIAL PARTICIPANT</span><strong>WoCS · 2026—27</strong></div>
+                    <div className="badge-footer"><span>OFFICIAL PARTICIPANT</span><strong>SEASON 1</strong></div>
                   </div>
                   <div className="badge-reflection" />
                 </div>
