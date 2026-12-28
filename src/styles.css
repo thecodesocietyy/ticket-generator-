@@ -114,3 +114,18 @@
 .badge-rule{background:linear-gradient(90deg,transparent,#a83249 18%,#d66a7e 50%,#a83249 82%,transparent);box-shadow:0 0 9px #9d263b}
 .badge-footer{border-top-color:#a83a504d;background:#1d060de8}
 .badge-footer strong{border-color:#a83a50;background:#4a0d1b;color:#f0b0bb;box-shadow:0 0 12px #9d263b30}
+
+
+/* Fine double silver outline with softly rounded corners */
+.badge-paper{
+  border:1px solid #b9aeb2;
+  border-radius:12px;
+  outline:1px solid #756b70;
+  outline-offset:-6px;
+}
+.badge-paper:before{
+  border-radius:12px;
+}
+.badge-paper:after{
+  border-radius:12px;
+}
