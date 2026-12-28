@@ -6,3 +6,24 @@
 @media(max-width:850px){.app-shell{padding:0 26px}.workspace{grid-template-columns:1fr;gap:42px}.form-panel{max-width:600px;width:100%;margin:auto}.preview-panel{width:100%}}
 @media(max-width:560px){.app-shell{padding:0 16px}.topbar{height:64px}.wordmark{font-size:9px;gap:7px}.header-logo{width:25px;height:25px}.edition{font-size:7px;letter-spacing:.5px}.intro{padding:45px 0 36px}.intro h1{letter-spacing:-2px}.intro-copy{font-size:12px}.form-panel{padding:22px 18px}.photo-controls{flex-wrap:wrap}.scene-export{height:600px}.physical-badge{top:115px;width:300px;height:420px}.badge-lanyard{height:160px;width:43px}.badge-clip{top:72px}.badge-paper{top:7px}.badge-brand{padding:8px 9px 0;gap:6px}.badge-brand img{width:21px;height:21px}.badge-brand strong{font-size:8px}.badge-heading{font-size:7px;letter-spacing:1.6px;margin-top:14px}.badge-season{font-size:19px}.badge-photo{width:110px;height:110px;margin-top:14px}.badge-name{font-size:40px}.badge-role{font-size:8px;margin-top:8px}.badge-black-strip{height:60px;padding:8px}.badge-barcode{width:105px;height:35px}.badge-black-strip strong{font-size:10px}.scene-keyboard{width:235px;height:170px;left:-75px;bottom:-62px}.scene-laptop{width:112px;height:230px}.preview-actions{gap:7px}.preview-actions button{font-size:9px}footer{flex-wrap:wrap;font-size:8px}footer span:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* WoCS refined identity card */
+.scene-export{height:570px;max-width:560px;background:radial-gradient(ellipse at 50% 38%,#571b25 0%,#210b12 52%,#080809 100%);border:1px solid #ffffff20}
+.scene-export:before{opacity:.11}.scene-laptop,.scene-cable,.scene-keyboard,.scene-chip,.badge-lanyard,.badge-clip{display:none}
+.physical-badge{top:50%;width: min(390px,76%);height:460px;transform:translate(-50%,-50%);padding:5px;border-radius:5px;background:linear-gradient(135deg,#f3eeee,#8e8b8d 24%,#dedcda 49%,#6f6d70 75%,#f7f5f3);box-shadow:0 28px 65px #000b,0 0 45px #a51e3520}
+.badge-clear-edge{padding:0;border-radius:2px;background:#0a090b;box-shadow:none}
+.badge-paper{inset:0;left:0;right:0;top:0;bottom:0;background:linear-gradient(145deg,#171316,#0b0a0c 62%,#170d11);color:#f7f3f2;align-items:stretch}
+.badge-brand{padding:24px 25px 0;color:#f6f3f2;gap:10px}
+.badge-brand img{width:30px;height:30px;object-fit:contain;filter:grayscale(1) brightness(1.8)}
+.badge-brand strong{font:700 10px 'DM Mono';letter-spacing:2px}
+.badge-kicker{text-align:center;margin-top:46px;color:#b6aeb0;font:9px 'DM Mono';letter-spacing:3px}
+.badge-heading{text-align:center;margin-top:11px;color:#f4eeee;font:500 14px 'Space Grotesk';letter-spacing:5px}
+.badge-season{text-align:center;margin-top:4px;color:#f3eeee;font:700 39px/1.05 'Space Grotesk';letter-spacing:-2px}
+.badge-season span{display:block;margin-top:8px;color:#d34452;font:500 13px 'DM Mono';letter-spacing:4px}
+.badge-rule{height:1px;margin:30px 27px 0;background:linear-gradient(90deg,transparent,#a6a1a2, #9c2636,transparent)}
+.badge-name{margin:35px 18px 0;text-align:center;color:#fff;font:700 clamp(28px,4vw,39px)/1.05 'Space Grotesk';letter-spacing:-1.2px;overflow-wrap:anywhere}
+.badge-role{margin:13px auto 0;padding:9px 17px;border:1px solid #a52b3a;color:#f0b2b8;font:500 10px 'DM Mono';letter-spacing:2px;text-align:center;text-transform:uppercase;max-width:80%}
+.badge-footer{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-top:1px solid #ffffff24;color:#aaa2a4;font:8px 'DM Mono';letter-spacing:1px}
+.badge-footer strong{color:#e5dfe0;font-weight:500}
+.badge-reflection{background:linear-gradient(118deg,#ffffff0c,transparent 25%,transparent 70%,#ffffff08)}
+@media(max-width:560px){.scene-export{height:510px}.physical-badge{width:82%;height:420px}.badge-brand{padding:20px 18px 0}.badge-kicker{margin-top:38px}.badge-season{font-size:32px}.badge-rule{margin-top:24px}.badge-name{margin-top:29px;font-size:32px}.badge-footer{padding:15px 14px;font-size:7px}}
