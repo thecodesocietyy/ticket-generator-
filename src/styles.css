@@ -81,3 +81,36 @@
  .badge-footer strong{font-size:8px;padding:7px 9px}
  .badge-paper .badge-brand:after{font-size:76px;right:16px}
 }
+
+
+/* Oxblood palette adjustment only — preserve the existing WoCS layout and details */
+.scene-export{background:#26070e}
+.badge-paper{
+  background-color:#26070e;
+  background-image:
+    radial-gradient(ellipse at 50% 20%,#681322 0%,#470b18 38%,#21070e 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.25'/%3E%3C/svg%3E");
+}
+.badge-paper:before{
+  background:
+    radial-gradient(ellipse at 50% 28%,#c32d4918,transparent 38%),
+    repeating-linear-gradient(0deg,transparent 0 5px,#ffffff04 5px 6px),
+    linear-gradient(135deg,transparent 0 48%,#c32d4908 48.2% 48.5%,transparent 48.7%);
+}
+.badge-paper:after{
+  background:
+    radial-gradient(circle at 7% 4%,transparent 0 8px,#c65b7022 8.5px 9px,transparent 9.5px),
+    radial-gradient(circle at 92% 72%,transparent 0 8px,#c65b7022 8.5px 9px,transparent 9.5px),
+    linear-gradient(90deg,transparent 5%,#c65b7033 5.2%,transparent 5.5%) 0 30%/100% 1px no-repeat,
+    linear-gradient(90deg,transparent 72%,#c65b7033 72.2%,transparent 72.5%) 0 38%/100% 1px no-repeat,
+    linear-gradient(90deg,transparent 18%,#c65b7033 18.2%,transparent 18.5%) 0 83%/100% 1px no-repeat;
+}
+.badge-season span,.badge-role{
+  border-color:#a83a50;
+  background:linear-gradient(145deg,#641426,#360912);
+  box-shadow:0 0 0 4px #6d172733,inset 0 0 18px #d65a7522,0 0 18px #9d263b33;
+}
+.badge-season span:before,.badge-season span:after{background:#bd4c62;box-shadow:0 0 8px #c9566d}
+.badge-rule{background:linear-gradient(90deg,transparent,#a83249 18%,#d66a7e 50%,#a83249 82%,transparent);box-shadow:0 0 9px #9d263b}
+.badge-footer{border-top-color:#a83a504d;background:#1d060de8}
+.badge-footer strong{border-color:#a83a50;background:#4a0d1b;color:#f0b0bb;box-shadow:0 0 12px #9d263b30}
