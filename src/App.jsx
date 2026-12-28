@@ -136,7 +136,6 @@ Learn more: https://thecodesociety.in/
                 <img className="reference-card-image" src={CARD_IMAGE} alt="Winter of Code Society Season 1 participant card" />
                 <div className="badge-name-overlay">{name.trim() || 'YOUR NAME'}</div>
               </div>
-v>
             </div>
           </div>
           <div className="preview-actions">
