@@ -129,3 +129,15 @@
 .badge-paper:after{
   border-radius:12px;
 }
+
+
+/* Keep participant name mathematically centered on the card */
+.badge-name{
+  width:100%;
+  margin-left:0;
+  margin-right:0;
+  padding-left:18px;
+  padding-right:18px;
+  text-align:center;
+  align-self:center;
+}
