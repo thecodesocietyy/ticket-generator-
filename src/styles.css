@@ -27,3 +27,44 @@
 .badge-footer strong{color:#e5dfe0;font-weight:500}
 .badge-reflection{background:linear-gradient(118deg,#ffffff0c,transparent 25%,transparent 70%,#ffffff08)}
 @media(max-width:560px){.scene-export{height:510px}.physical-badge{width:82%;height:420px}.badge-brand{padding:20px 18px 0}.badge-kicker{margin-top:38px}.badge-season{font-size:32px}.badge-rule{margin-top:24px}.badge-name{margin-top:29px;font-size:32px}.badge-footer{padding:15px 14px;font-size:7px}}
+
+
+/* Season 1 landscape card finish */
+.scene-export{height:420px;max-width:620px;background:radial-gradient(ellipse at 50% 45%,#4b1822 0%,#1b0a10 62%,#080809 100%)}
+.physical-badge{width:min(500px,90%);height:310px;top:50%;padding:5px;transform:translate(-50%,-50%);border-radius:4px}
+.badge-clear-edge{border-radius:2px}
+.badge-paper{
+  background-color:#110d10;
+  background-image:
+    linear-gradient(125deg,#ffffff08 0%,transparent 28%,transparent 72%,#a51e3512 100%),
+    repeating-linear-gradient(0deg,transparent 0 3px,#ffffff05 3px 4px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.26'/%3E%3C/svg%3E");
+  background-size:auto,auto,180px 180px;
+}
+.badge-paper:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff12;background:linear-gradient(115deg,#ffffff0c,transparent 20%,transparent 80%,#9c263610)}
+.badge-brand{padding:19px 25px 0;gap:10px}
+.badge-brand img{width:32px;height:32px;filter:brightness(0) saturate(100%) invert(14%) sepia(50%) saturate(2500%) hue-rotate(320deg) brightness(75%) contrast(95%)}
+.badge-brand strong{font-size:10px;letter-spacing:2.1px}
+.badge-heading{margin-top:25px;font-size:11px;letter-spacing:5px;color:#d8c7ca}
+.badge-season{margin-top:4px;font-size:34px;letter-spacing:-1.2px;color:#f7eeee;text-shadow:0 0 22px #9e203533}
+.badge-season span{display:inline-block;margin:0 0 0 12px;padding:5px 9px;border:1px solid #9b293b;background:#64182755;color:#e7a5ae;font-size:11px;letter-spacing:2px;vertical-align:middle}
+.badge-rule{margin:20px 25px 0;background:linear-gradient(90deg,transparent,#8d7b80,#9c2636,transparent)}
+.badge-name{margin-top:17px;font-size:clamp(23px,3vw,31px);letter-spacing:-.6px}
+.badge-role{margin-top:8px;padding:7px 14px;font-size:9px}
+.badge-footer{padding:12px 20px;font-size:8px}
+.badge-footer strong{color:#e7a5ae;letter-spacing:2px}
+.badge-reflection{background:linear-gradient(118deg,#ffffff12,transparent 24%,transparent 72%,#ffffff09)}
+@media(max-width:560px){
+  .scene-export{height:350px}
+  .physical-badge{width:92%;height:255px}
+  .badge-brand{padding:14px 14px 0}
+  .badge-brand img{width:25px;height:25px}
+  .badge-brand strong{font-size:8px;letter-spacing:1.3px}
+  .badge-heading{margin-top:18px;font-size:8px;letter-spacing:3px}
+  .badge-season{font-size:24px}
+  .badge-season span{font-size:8px;margin-left:6px;padding:4px 6px;letter-spacing:1px}
+  .badge-rule{margin-top:15px}
+  .badge-name{margin-top:13px;font-size:23px}
+  .badge-role{margin-top:6px;padding:6px 9px;font-size:7px;letter-spacing:1.3px}
+  .badge-footer{padding:10px 12px;font-size:6px}
+}
